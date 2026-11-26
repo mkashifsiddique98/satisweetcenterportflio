@@ -9,56 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <script src="../script.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="nav-wrap container">
-      <a class="brand" href="../index.html#home" aria-label="Sati's Sweet Centre home">
-        <span class="brand-mark">S<span>✦</span></span>
-        <span class="brand-copy"><strong>Sati's</strong><small>SWEET CENTRE</small></span>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
-      <nav id="primary-nav" class="navigation" aria-label="Main navigation">
-        <a href="../index.html#home">Home</a>
-        <a href="index.html" aria-current="page">Our Menu</a>
-        <a href="../index.html#catering">Catering &amp; Tiffin</a>
-        <a href="../index.html#visit">Find Us</a>
-        <a class="nav-call" href="tel:01212310202"><span aria-hidden="true">☎</span> Call to Order <span aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
-  </header>
-  <main>
-    <section class="menu-section section" id="menu">
-      <div class="container">
-        <div class="center-heading">
-          <h1>Our Menu</h1>
-          <div class="ornament" aria-hidden="true"><span></span>· ─ ◆ ─ ·<span></span></div>
-          <p>From savoury favourites to sweet treats, there's always something delicious waiting for you.</p>
-        </div>
-        <div class="menu-layout">
-          <aside class="menu-sidebar" aria-label="Menu categories">
-            <div class="sidebar-title">THE MENU <span>✳</span></div>
-            <div class="category-list" id="category-list"></div>
-          </aside>
-          <div class="menu-content">
-            <div id="menu-items" class="menu-groups"></div>
-            <noscript>Please enable JavaScript to view the menu, or call us on 0121 231 0202 for details.</noscript>
-            <div class="menu-disclaimer">Prices shown in GBP. <span>†</span> Please confirm these prices with us; flyer verification is pending. Availability may vary.</div>
-          </div>
-        </div>
-        <div class="menu-bottom"><p>Ready to order? We'd love to hear from you.</p><a href="tel:01212310202">CALL US TO ORDER <span>↗</span></a></div>
-      </div>
-    </section>
-  </main>
-  <footer>
-    <div class="container footer-main">
-      <div><a class="brand footer-brand" href="../index.html#home"><span class="brand-mark">S<span>✦</span></span><span class="brand-copy"><strong>Sati's</strong><small>SWEET CENTRE</small></span></a><p>Made With Love, Served With Taste.</p><span class="footer-badge">PURE VEGETARIAN</span></div>
-      <div><h3>Quick Links</h3><nav class="footer-links" aria-label="Footer links"><a href="../index.html#home">Home</a><a href="index.html">Full Menu</a><a href="../index.html#catering">Catering &amp; Tiffin</a><a href="../index.html#visit">Find Us</a></nav></div>
-      <div><h3>Get In Touch</h3><div class="footer-links"><span>279 Londonderry Road</span><a href="tel:01212310202">0121 231 0202</a><a href="tel:07777351616">07777 351616</a><div class="footer-social"><a href="https://www.instagram.com/satisweetcentre/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/satisweetcentre" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.tiktok.com/@satisweetcentre" target="_blank" rel="noopener noreferrer">TikTok</a></div></div></div>
-    </div>
-    <div class="container footer-bottom"><span>© <span id="year"></span> Sati's Sweet Centre. All rights reserved.</span><span>PURE VEGETARIAN <b>✦</b> MADE WITH LOVE</span></div>
-  </footer>
+  <div id="root" data-page="menu"></div>
+  <noscript>Please enable JavaScript to view the menu, or call us on 0121 231 0202 for details.</noscript>
+  <script type="module" src="../src/main.jsx"></script>
 </body>
 </html>
