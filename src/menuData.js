@@ -1,6 +1,6 @@
 export const menu = [
   { id: 'starters', title: 'Starters & Chaat', items: [
-    ['Aloo Tikki', '£0.50'], ['Samosa', '£0.50'], ['Spring Rolls', '£0.60 †'],
+    ['Aloo Tikki', '£0.50'], ['Samosa', '£0.50'], ['Spring Rolls', '£0.60'],
     ['Bread Pakora', '£0.75'], ['Papri Chaat', '£4.00'], ['Samosa Chaat', '£4.00'],
     ['Tikki Chaat', '£4.00'], ['Pani Puri (Gol Goppa Box)', '£7.00'],
     ['Pakora (Onion Bhaji)', '£9.00 / kg'], ['Gobi Pakora', '£10.00 / kg'], ['Paneer Pakora', '£12.00 / kg']
@@ -19,7 +19,7 @@ export const menu = [
     ['Chole Bhature', '£5.00'], ['2 Aloo Parantha & Tea', '£5.00'], ['Aloo Tikki Burger', '£4.00']
   ] },
   { id: 'sweets', title: 'Sweets', items: [
-    ['Rasmalai', '£5.00 for 1 ptn'], ['Besan', '£9.00 / kg'], ['Jalebi', '£8.00 / kg'],
+    ['Rasmalai', '£5.00 per portion'], ['Besan', '£9.00 / kg'], ['Jalebi', '£8.00 / kg'],
     ['Besan Ladoo', '£10.00 / kg'], ['Moti Chur Laddoo', '£9.00 / kg'], ['Gajrella', '£10.00 / kg'],
     ['Patisa', '£10.00 / kg'], ['Small Gulab Jamun', '£10.00 / kg'], ['Gulab Jamun', '£11.00 / kg'],
     ['Khoya Gajrella', '£11.00 / kg'], ['Rasgulla', '£11.00 / kg'], ['Cham Cham', '£12.00 / kg'],
@@ -29,8 +29,8 @@ export const menu = [
     ['Milk Cake', '£14.00 / kg']
   ] },
   { id: 'roti', title: 'Roti & Paratha', items: [
-    ['Roti / Chapati', '£0.50'], ['Bhature', '£0.75 †'], ['Makki Di Roti', '£1.50'],
-    ['Plain Paratha', '£1.50 †'], ['Aloo Paratha', '£2.00'], ['Gobi Parantha', '£2.50'],
+    ['Roti / Chapati', '£0.50'], ['Bhature', '£0.75'], ['Makki Di Roti', '£1.50'],
+    ['Plain Paratha', '£1.50'], ['Aloo Paratha', '£2.00'], ['Gobi Parantha', '£2.50'],
     ['Mix Paratha', '£2.50'], ['Paneer Paratha', '£3.00']
   ] },
   { id: 'snacks', title: 'Snacks', items: [
