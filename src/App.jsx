@@ -103,11 +103,17 @@ function Hero() {
 
 function Story() {
   return <section className="story section" id="story"><div className="container story-grid">
-    {/* TODO: Add public/images/story.jpg and replace the bracketed details with the family's story. */}
+    {/* TODO: Add public/images/story.jpg. */}
     <div className="story-photo photo-slot" role="img" aria-label="Sati's family or shop photo placeholder"></div>
-    <div className="story-copy"><div className="eyebrow"><span></span> OUR STORY</div><h2>Our Story</h2>
-      <p>Sati's Sweet Centre began with [founder/family] in [year]: [how it began].</p>
-      <p>From [signature recipes] to the food we share today, [why we chose this location]. We're proud of [what makes Sati's special].</p>
+    <div className="story-copy"><div className="eyebrow"><span></span> OUR STORY</div><h2>Our Story ❤️</h2>
+      <p>Sati’s Sweet Centre was born from a lifelong passion for cooking, a love of traditional Punjabi food and a dream that Dad, Sati, had held close for many years.</p>
+      <p>Dad’s love for cooking began over 35 years ago, when he first came to the UK and spent some time living on his own. Having to prepare his own meals soon became something much more than a necessity. He developed a real passion for cooking, taking pride in getting every flavour just right and always believing that good food should be made with care, patience and attention to detail.</p>
+      <p>Mum brought her own wealth of experience to the family business, having spent around five to six years working in a samosa factory. During that time, she developed her skills and learnt the traditional methods and techniques behind making Punjabi savoury snacks.</p>
+      <p>Together, their experience, knowledge and passion laid the foundations for Sati’s Sweet Centre.</p>
+      <p>The food we make is deeply rooted in our family traditions. Our curries and Punjabi savoury snacks are inspired by the recipes and flavours we grew up with as children. They are the same dishes we continue to make and enjoy in our own home today, just as Mum and Dad always did. From freshly prepared curries, samosas and pakore to traditional Indian sweets, stuffed parathas and much more, everything is made fresh with care.</p>
+      <p>For Dad, opening Sati’s Sweet Centre has always been about more than simply serving food. It has been a dream to share the flavours he loves with the wider community. He has always believed that good food has a special way of bringing families and friends together, creating memories and making people feel at home.</p>
+      <p>Now, we’re proud to bring that dream to life as a family, sharing a little piece of our home, our traditions and our love of Punjabi food with you.</p>
+      <p>From our family kitchen to your table, we're sharing the flavours, traditions and recipes that have been part of our home for generations. Because we believe good food brings people together. We welcome you to Sati’s Sweet Centre. ❤️</p>
       <a className="text-link" href="#visit">COME FIND US <span>↗</span></a>
     </div>
   </div></section>;
