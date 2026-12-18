@@ -16,5 +16,6 @@ The build pre-renders both pages so their content and menu links remain availabl
 - Add the founding year and reason for choosing the location to the story in `src/App.jsx` if desired.
 - Add the confirmed postcode and opening hours to the Find Us section, map queries and JSON-LD. Add the confirmed price range and website URL to the JSON-LD.
 - Add the WhatsApp number and link, verified popular menu items, and genuine customer quotes or a Google rating in `src/App.jsx`.
-- Place your photos in `public/images`: `hero.jpg`, `story.jpg`, and `menu-samosa.jpg`, `menu-papri-chaat.jpg`, `menu-chole-bhature.jpg`, `menu-aloo-paratha.jpg`, `menu-jalebi.jpg`, `menu-rasmalai.jpg`, `menu-mango-lassi.jpg` and `menu-paneer-pakora.jpg`. The samosa slot is also used in the welcome section. Until supplied, the original hero image remains as a fallback and other slots have a plain background. Update the image descriptions to match the actual photos.
-- Resize and optimise the supplied photos for the web (prefer WebP when replacing the JPEG slots; update their paths in `src/App.jsx` and `styles.css`). Set the Open Graph and Twitter image URLs in both HTML files to an absolute URL on the deployed domain.
+- The images in `public/images` are AI-generated illustrations, not photos of the business. Replace them with your own optimised WebP photos when available and update the image descriptions in `src/App.jsx`. The samosa image is also used in the welcome section.
+- Menu category banners reuse the food images listed in `categoryImages` in `src/App.jsx`; the banners are lazy-loaded.
+- Set the Open Graph and Twitter image URLs in both HTML files to an absolute URL on the deployed domain.

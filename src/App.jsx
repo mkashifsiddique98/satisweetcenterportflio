@@ -7,6 +7,17 @@ const highlights = [
   ['drinks', 'Mango Lassi'], ['starters', 'Paneer Pakora']
 ];
 
+const categoryImages = {
+  starters: 'menu-samosa',
+  curries: 'menu-curries',
+  rice: 'menu-rice',
+  offers: 'menu-chole-bhature',
+  sweets: 'menu-jalebi',
+  roti: 'menu-aloo-paratha',
+  snacks: 'menu-snacks',
+  drinks: 'menu-mango-lassi'
+};
+
 function Brand({ href, footer = false }) {
   return <a className={`brand${footer ? ' footer-brand' : ''}`} href={href} aria-label="Sati's Sweet Centre home">
     <span className="brand-mark">S<span>✦</span></span>
@@ -52,7 +63,7 @@ const popularItems = [];
 function Card({ category, name, price, featured = false }) {
   const perKg = price.endsWith(' / kg');
   return <article className={featured ? 'featured-card' : 'menu-item featured-card'}>
-    {featured && <div className="menu-photo photo-slot" role="img" aria-label={`${name} photo placeholder`} style={{ backgroundImage: `url("/images/menu-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.jpg")` }} />}
+    {featured && <img className="menu-photo photo-slot" src={`/images/menu-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.webp`} alt={`Illustration of ${name}`} width="640" height="640" loading="lazy" />}
     <span>{category}</span>
     {featured ? <h3>{name}</h3> : <span className="menu-item-name">{name}</span>}
     {popularItems.includes(name) && <span className="popular-badge">Popular</span>}
@@ -74,8 +85,13 @@ function Menu({ menuPage }) {
       </nav>
       <div className="menu-content"><div className="menu-groups">
         {menu.map(category => <section className="menu-group" id={`menu-${category.id}`} key={category.id}>
-          <CategoryHeading>{category.title}</CategoryHeading><div className="menu-divider" aria-hidden="true">◆</div>
-          {category.subtitle && <p className="menu-subtitle">{category.subtitle}</p>}
+          <div className="menu-category-banner">
+            <img src={`/images/${categoryImages[category.id]}.webp`} alt="" width="640" height="640" loading="lazy" />
+            <div className="menu-category-copy">
+              <CategoryHeading>{category.title}</CategoryHeading><div className="menu-divider" aria-hidden="true">◆</div>
+              {category.subtitle && <p className="menu-subtitle">{category.subtitle}</p>}
+            </div>
+          </div>
           {(category.groups || [{ items: category.items }]).map(group => <React.Fragment key={group.title || category.id}>
             {group.title && <GroupHeading className="group-heading">{group.title}</GroupHeading>}
             <div className="item-grid">{group.items.map(([name, price]) => <Card key={name} category={category.title} name={name} price={price} />)}</div>
@@ -89,8 +105,7 @@ function Menu({ menuPage }) {
 
 function Hero() {
   return <section className="hero" id="home">
-    {/* TODO: Add the business's hero photo at public/images/hero.jpg. */}
-    <div className="hero-image" role="img" aria-label="Sati's food photo placeholder"></div><div className="hero-overlay"></div>
+    <div className="hero-image" role="img" aria-label="Illustration of Indian sweets and savoury dishes"></div><div className="hero-overlay"></div>
     <div className="container hero-content">
       <div className="hero-badge">✦ &nbsp; PURE VEGETARIAN</div><h1>Sati's Sweet<br /><em>Centre</em></h1>
       <div className="hero-ornament" aria-hidden="true"><span></span>◆<span></span></div>
@@ -103,17 +118,19 @@ function Hero() {
 
 function Story() {
   return <section className="story section" id="story"><div className="container story-grid">
-    {/* TODO: Add public/images/story.jpg. */}
-    <div className="story-photo photo-slot" role="img" aria-label="Sati's family or shop photo placeholder"></div>
+    <figure className="story-image"><img className="story-photo photo-slot" src="/images/menu-jalebi.webp" alt="Illustration of golden jalebi sweets" width="640" height="640" loading="lazy" /></figure>
     <div className="story-copy"><div className="eyebrow"><span></span> OUR STORY</div><h2>Our Story ❤️</h2>
       <p>Sati’s Sweet Centre was born from a lifelong passion for cooking, a love of traditional Punjabi food and a dream that Dad, Sati, had held close for many years.</p>
       <p>Dad’s love for cooking began over 35 years ago, when he first came to the UK and spent some time living on his own. Having to prepare his own meals soon became something much more than a necessity. He developed a real passion for cooking, taking pride in getting every flavour just right and always believing that good food should be made with care, patience and attention to detail.</p>
+      <details className="story-more">
+      <summary><span className="story-read-more">Read our full story</span><span className="story-read-less">Show less</span></summary>
       <p>Mum brought her own wealth of experience to the family business, having spent around five to six years working in a samosa factory. During that time, she developed her skills and learnt the traditional methods and techniques behind making Punjabi savoury snacks.</p>
       <p>Together, their experience, knowledge and passion laid the foundations for Sati’s Sweet Centre.</p>
       <p>The food we make is deeply rooted in our family traditions. Our curries and Punjabi savoury snacks are inspired by the recipes and flavours we grew up with as children. They are the same dishes we continue to make and enjoy in our own home today, just as Mum and Dad always did. From freshly prepared curries, samosas and pakore to traditional Indian sweets, stuffed parathas and much more, everything is made fresh with care.</p>
       <p>For Dad, opening Sati’s Sweet Centre has always been about more than simply serving food. It has been a dream to share the flavours he loves with the wider community. He has always believed that good food has a special way of bringing families and friends together, creating memories and making people feel at home.</p>
       <p>Now, we’re proud to bring that dream to life as a family, sharing a little piece of our home, our traditions and our love of Punjabi food with you.</p>
       <p>From our family kitchen to your table, we're sharing the flavours, traditions and recipes that have been part of our home for generations. Because we believe good food brings people together. We welcome you to Sati’s Sweet Centre. ❤️</p>
+      </details>
       <a className="text-link" href="#visit">COME FIND US <span>↗</span></a>
     </div>
   </div></section>;
@@ -136,7 +153,7 @@ function Intro() {
   return <>
     <div className="promise-strip"><div className="container promise-inner"><span><b>✳</b> Sweets to share</span><span><b>✳</b> Freshly prepared favourites</span><span><b>✳</b> A little something for everyone</span></div></div>
     <section className="intro section container" id="about">
-      <div className="intro-image-wrap"><div className="intro-photo photo-slot" role="img" aria-label="Sati's food photo placeholder"></div><div className="image-stamp"><span>MADE WITH</span><strong>Love</strong><span>✦ &amp; A LITTLE SPICE ✦</span></div><div className="image-caption">A taste worth sharing <span>✳</span></div></div>
+      <div className="intro-image-wrap"><img className="intro-photo photo-slot" src="/images/menu-samosa.webp" alt="Illustration of samosas with chutney" width="640" height="640" loading="lazy" /><div className="image-stamp"><span>MADE WITH</span><strong>Love</strong><span>✦ &amp; A LITTLE SPICE ✦</span></div><div className="image-caption">A taste worth sharing <span>✳</span></div></div>
       <div className="intro-copy"><div className="eyebrow"><span></span> WELCOME TO SATI'S</div><h2>Food that feels<br />like <em>home.</em></h2><p className="lead">Good food has a way of bringing people together.</p><p>From the first bite of a crispy samosa to the last spoonful of something sweet, we're here for the little moments that deserve a lot of flavour.</p><p>Discover comforting curries, chaat and traditional sweets, ready to enjoy or take away.</p><a className="text-link" href="#menu">GET TO KNOW OUR MENU <span>↗</span></a></div>
     </section>
   </>;
